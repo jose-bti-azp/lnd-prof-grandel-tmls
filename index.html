@@ -322,24 +322,53 @@ footer img{height:18px;width:auto}
 .igcard .igc-x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%}
 .igcard .igc-x:hover{background:var(--cream)}
 @media (max-width:760px){.wa-float{display:grid}}
+
+/* selector de idioma (ES · CA · EU) */
+.nav ul{gap:22px;font-size:16px;letter-spacing:.03em}
+.brand .tl{letter-spacing:.18em}
+@media (max-width:1199px){.nav ul{display:none}}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang-sel{display:flex;gap:3px;position:relative}
+.lang-sel button{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.06em;min-width:40px;white-space:nowrap;height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--green);background:transparent;color:var(--green);cursor:pointer;line-height:1}
+.lang-sel button[aria-pressed="true"]{background:var(--green);color:#fff}
+.lang-sel button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:600px){
+  .brand .sep,.brand .tl{display:none}
+  .brand img.wm{height:18px}
+  .nav-r{gap:10px}
+  .nav .btn{padding:10px 16px;font-size:15px}
+  .lang-sel{display:block;width:62px;height:36px}
+  .lang-sel button{position:absolute;left:0;top:0;width:62px;display:none}
+  .lang-sel button[aria-pressed="true"]{display:block}
+  .lang-sel button[aria-pressed="true"]::after{content:" ▾";font-size:15px}
+  .lang-sel.open button{display:block;background:var(--cream);color:var(--green)}
+  .lang-sel.open button[aria-pressed="true"]{background:var(--green);color:#fff}
+}
 </style>
 </head>
 <body>
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#inicio" aria-label="Dr. Grandel · Timeless">
-      <img class="wm" src="img/wordmark-dark.svg" alt="Dr. Grandel">
-      <span class="sep"></span><span class="tl">Timeless</span>
+    <a class="brand" href="#inicio" aria-label="Dr. Grandel · Timeless" data-i18n-aria="tml.top.1">
+      <img class="wm" src="img/wordmark-dark.svg" alt="Dr. Grandel" data-i18n-alt="tml.top.2">
+      <span class="sep"></span><span class="tl" data-i18n="tml.top.3">Timeless</span>
     </a>
     <ul>
-      <li><a href="#timeless">Qué es</a></li>
-      <li><a href="#cabina">Cabina</a></li>
-      <li><a href="#linea">La línea</a></li>
-      <li><a href="#marca">La marca</a></li>
-      <li><a href="#soporte">Soporte</a></li>
+      <li><a href="#timeless" data-i18n="tml.top.4">Qué es</a></li>
+      <li><a href="#cabina" data-i18n="tml.top.5">Cabina</a></li>
+      <li><a href="#linea" data-i18n="tml.top.6">La línea</a></li>
+      <li><a href="#marca" data-i18n="tml.top.7">La marca</a></li>
+      <li><a href="#soporte" data-i18n="tml.top.8">Soporte</a></li>
     </ul>
-    <a class="btn btn-gold" href="#contacto">Contactar</a>
+    <div class="nav-r">
+      <div class="lang-sel" role="group" aria-label="Idioma · Idioma · Hizkuntza">
+        <button type="button" data-lang="es" aria-pressed="true" lang="es" title="Castellano">ES</button>
+        <button type="button" data-lang="ca" aria-pressed="false" lang="ca" title="Català">CA</button>
+        <button type="button" data-lang="eu" aria-pressed="false" lang="eu" title="Euskara">EU</button>
+      </div>
+      <a class="btn btn-gold" href="#contacto" data-i18n="tml.top.9">Contactar</a>
+    </div>
   </div>
 </header>
 
@@ -348,17 +377,17 @@ footer img{height:18px;width:auto}
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow">Para profesionales de la estética</span>
-      <h1>Timeless. &nbsp;El antiedad que se <em>prescribe</em>, no que se despacha.</h1>
-      <p class="lead">Tratamiento antiedad Dr. Grandel para la piel madura que ya muestra el signo: un protocolo de cabina que corrige y diez referencias para casa que sostienen el resultado. Tú diagnosticas, tú tratas, tú prescribes. Y tu clienta vuelve. &nbsp;</p>
+      <span class="eyebrow" data-i18n="tml.inicio.10">Para profesionales de la estética</span>
+      <h1 data-i18n="tml.inicio.11">Timeless. &nbsp;El antiedad que se <em>prescribe</em>, no que se despacha.</h1>
+      <p class="lead" data-i18n="tml.inicio.12">Tratamiento antiedad Dr. Grandel para la piel madura que ya muestra el signo: un protocolo de cabina que corrige y diez referencias para casa que sostienen el resultado. Tú diagnosticas, tú tratas, tú prescribes. Y tu clienta vuelve. &nbsp;</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="#contacto">Quiero trabajar Timeless</a>
-        <a class="btn btn-ghost" href="#timeless">Descubrir la línea</a>
+        <a class="btn btn-gold" href="#contacto" data-i18n="tml.inicio.13">Quiero trabajar Timeless</a>
+        <a class="btn btn-ghost" href="#timeless" data-i18n="tml.inicio.14">Descubrir la línea</a>
       </div>
       <div class="facts">
-        <div><b>10</b><span>referencias de venta</span></div>
-        <div><b>3</b><span>formatos de cabina</span></div>
-        <div><b>50′</b><span>protocolo profesional</span></div>
+        <div data-i18n="tml.inicio.15"><b>10</b><span>referencias de venta</span></div>
+        <div data-i18n="tml.inicio.16"><b>3</b><span>formatos de cabina</span></div>
+        <div data-i18n="tml.inicio.17"><b>50′</b><span>protocolo profesional</span></div>
       </div>
     </div>
   </div>
@@ -367,49 +396,49 @@ footer img{height:18px;width:auto}
 <!-- QUÉ ES -->
 <section class="what" id="timeless">
   <div class="wrap">
-    <div class="what-logo rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy"></div>
+    <div class="what-logo rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy" data-i18n-alt="tml.timeless.18"></div>
     <div class="grid-2">
       <div class="img-frame rv">
-        <img src="img/timeless-piel.jpg" alt="Piel madura reafirmada y luminosa" loading="lazy">
-        <div class="tag"><b>PIELES MADURAS QUE MERECEN MÁS</b><span>Un tratamiento que repara y rejuvenece.</span></div>
+        <img src="img/timeless-piel.jpg" alt="Piel madura reafirmada y luminosa" loading="lazy" data-i18n-alt="tml.timeless.19">
+        <div class="tag" data-i18n="tml.timeless.20"><b>PIELES MADURAS QUE MERECEN MÁS</b><span>Un tratamiento que repara y rejuvenece.</span></div>
       </div>
       <div class="rv">
-        <span class="eyebrow">Qué es Timeless</span>
-        <h2>Donde otras líneas previenen, <em>Timeless corrige</em></h2>
-        <p class="lead">Ideal para pieles maduras con pérdida de firmeza, falta de luminosidad, poros visibles, manchas e irregularidades.</p>
+        <span class="eyebrow" data-i18n="tml.timeless.21">Qué es Timeless</span>
+        <h2 data-i18n="tml.timeless.22">Donde otras líneas previenen, <em>Timeless corrige</em></h2>
+        <p class="lead" data-i18n="tml.timeless.23">Ideal para pieles maduras con pérdida de firmeza, falta de luminosidad, poros visibles, manchas e irregularidades.</p>
       </div>
     </div>
 
     <div class="signs rv">
       <div class="sign">
         <span class="n">01</span>
-        <h3>Piel madura</h3>
-        <p>Atenúa arrugas y mejora la firmeza y la elasticidad.</p>
+        <h3 data-i18n="tml.timeless.24">Piel madura</h3>
+        <p data-i18n="tml.timeless.25">Atenúa arrugas y mejora la firmeza y la elasticidad.</p>
       </div>
       <div class="sign">
         <span class="n">02</span>
-        <h3>Falta de luz</h3>
-        <p>La tez apagada y cansada recupera su luminosidad.</p>
+        <h3 data-i18n="tml.timeless.26">Falta de luz</h3>
+        <p data-i18n="tml.timeless.27">La tez apagada y cansada recupera su luminosidad.</p>
       </div>
       <div class="sign">
         <span class="n">03</span>
-        <h3>Imperfecciones</h3>
-        <p>La textura irregular se afina y se uniforma.</p>
+        <h3 data-i18n="tml.timeless.28">Imperfecciones</h3>
+        <p data-i18n="tml.timeless.29">La textura irregular se afina y se uniforma.</p>
       </div>
       <div class="sign">
         <span class="n">04</span>
-        <h3>Manchas</h3>
-        <p>Marcas de pigmentación visiblemente atenuadas.</p>
+        <h3 data-i18n="tml.timeless.30">Manchas</h3>
+        <p data-i18n="tml.timeless.31">Marcas de pigmentación visiblemente atenuadas.</p>
       </div>
       <div class="sign">
         <span class="n">05</span>
-        <h3>Poros</h3>
-        <p>Poros más refinados y piel de aspecto más liso.</p>
+        <h3 data-i18n="tml.timeless.32">Poros</h3>
+        <p data-i18n="tml.timeless.33">Poros más refinados y piel de aspecto más liso.</p>
       </div>
     </div>
 
-    <p class="quote signs-quote rv">«No retrasamos el envejecimiento: corregimos el signo que ya está. Y lo hacemos con una sola línea, de la cabina a casa.»</p>
-    <div class="gr-logo after-quote rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy"></div>
+    <p class="quote signs-quote rv" data-i18n="tml.timeless.34">«No retrasamos el envejecimiento: corregimos el signo que ya está. Y lo hacemos con una sola línea, de la cabina a casa.»</p>
+    <div class="gr-logo after-quote rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy" data-i18n-alt="tml.timeless.35"></div>
   </div>
 </section>
 
@@ -420,13 +449,13 @@ footer img{height:18px;width:auto}
 <!-- ACTIVO -->
 <section class="active">
   <div class="inner">
-    <div class="pic" role="img" aria-label="Estructura molecular dorada sobre células de la piel"></div>
+    <div class="pic" role="img" aria-label="Estructura molecular dorada sobre células de la piel" data-i18n-aria="tml.section.36"></div>
     <div class="txt rv">
-      <span class="eyebrow">El activo que comparten las diez fórmulas</span>
-      <h2>Extracto de yemas de haya: <em>la energía del brote</em></h2>
-      <p>Obtenido de los brotes jóvenes de la haya (<i>Fagus Sylvatica</i>), concentra vitaminas, aminoácidos, lípidos, minerales y polifenoles. Estimula la oxigenación celular, la renovación y los mecanismos naturales de defensa de la piel, con una tolerancia excelente.</p>
-      <p style="margin-top:14px">Para ti, en cabina, tiene una consecuencia práctica: cualquier combinación Timeless es coherente. Todas las fórmulas hablan el mismo idioma y ningún activo se pisa.</p>
-      <div class="chips"><span>Renovación celular</span><span>Oxigenación</span><span>Defensas naturales</span><span>Muy bien tolerado</span></div>
+      <span class="eyebrow" data-i18n="tml.section.37">El activo que comparten las diez fórmulas</span>
+      <h2 data-i18n="tml.section.38">Extracto de yemas de haya: <em>la energía del brote</em></h2>
+      <p data-i18n="tml.section.39">Obtenido de los brotes jóvenes de la haya (<i>Fagus Sylvatica</i>), concentra vitaminas, aminoácidos, lípidos, minerales y polifenoles. Estimula la oxigenación celular, la renovación y los mecanismos naturales de defensa de la piel, con una tolerancia excelente.</p>
+      <p style="margin-top:14px" data-i18n="tml.section.40">Para ti, en cabina, tiene una consecuencia práctica: cualquier combinación Timeless es coherente. Todas las fórmulas hablan el mismo idioma y ningún activo se pisa.</p>
+      <div class="chips" data-i18n="tml.section.41"><span>Renovación celular</span><span>Oxigenación</span><span>Defensas naturales</span><span>Muy bien tolerado</span></div>
     </div>
   </div>
 </section>
@@ -436,15 +465,15 @@ footer img{height:18px;width:auto}
   <div class="wrap">
     <div class="cabin-head">
       <div class="rv">
-        <span class="eyebrow">Tratamiento de cabina avanzado</span>
-        <h2>El protocolo Timeless: <em>rostro, cuello y escote</em></h2>
-        <p class="lead">Timeless lleva el tratamiento antiedad de cabina a un nivel superior: un protocolo integral de rostro, cuello y escote, diseñado para el profesional. Une eficacia, precisión en la aplicación y una experiencia de alto valor para la clienta. La pauta domiciliaria, formulada con la misma línea, da continuidad al tratamiento y consolida los resultados, y además refuerza la fidelización y la venta de producto en tu centro.</p>
+        <span class="eyebrow" data-i18n="tml.cabina.42">Tratamiento de cabina avanzado</span>
+        <h2 data-i18n="tml.cabina.43">El protocolo Timeless: <em>rostro, cuello y escote</em></h2>
+        <p class="lead" data-i18n="tml.cabina.44">Timeless lleva el tratamiento antiedad de cabina a un nivel superior: un protocolo integral de rostro, cuello y escote, diseñado para el profesional. Une eficacia, precisión en la aplicación y una experiencia de alto valor para la clienta. La pauta domiciliaria, formulada con la misma línea, da continuidad al tratamiento y consolida los resultados, y además refuerza la fidelización y la venta de producto en tu centro.</p>
         <div class="proto-meta">
-          <div><b>50 min</b><span>Duración</span></div>
-          <div><b>1 / semana</b><span>Frecuencia</span></div>
+          <div data-i18n="tml.cabina.45"><b>50 min</b><span>Duración</span></div>
+          <div data-i18n="tml.cabina.46"><b>1 / semana</b><span>Frecuencia</span></div>
                   </div>
       </div>
-      <img class="rv" src="img/cabina.jpg" alt="Masaje facial profesional en cabina" loading="lazy">
+      <img class="rv" src="img/cabina.jpg" alt="Masaje facial profesional en cabina" loading="lazy" data-i18n-alt="tml.cabina.47">
     </div>
 <!-- CABINA
     <div class="steps rv">
@@ -460,29 +489,29 @@ footer img{height:18px;width:auto}
     <div class="cabin-foot">
       <div class="why-band rv">
         <div>
-          <span class="k">Por qué funciona</span>
-          <h4>La piel, en su momento más receptivo</h4>
+          <span class="k" data-i18n="tml.cabina.48">Por qué funciona</span>
+          <h4 data-i18n="tml.cabina.49">La piel, en su momento más receptivo</h4>
         </div>
-        <p>El protocolo está construido en secuencia: la piel llega a los activos clave en su punto de máxima receptividad. El resultado es una absorción más eficaz y un efecto visible al terminar la sesión. Además, admite aparatología de estimulación, así que cada centro puede adaptarlo a su equipamiento y aumentar el valor del servicio.</p>
+        <p data-i18n="tml.cabina.50">El protocolo está construido en secuencia: la piel llega a los activos clave en su punto de máxima receptividad. El resultado es una absorción más eficaz y un efecto visible al terminar la sesión. Además, admite aparatología de estimulación, así que cada centro puede adaptarlo a su equipamiento y aumentar el valor del servicio.</p>
       </div>
 
       <div class="foot-pair">
         <div class="card-d rv">
-          <span class="k">La cura en casa</span>
-          <h4>El resultado se sostiene los otros seis días</h4>
+          <span class="k" data-i18n="tml.cabina.51">La cura en casa</span>
+          <h4 data-i18n="tml.cabina.52">El resultado se sostiene los otros seis días</h4>
           <ul class="routine">
-            <li><span class="when">Mañana</span><p>Eye &amp; Lip, sérum, la crema según su piel y protección solar.</p></li>
-            <li><span class="when">Noche</span><p>Eye &amp; Lip y Sleeping Cream &amp; Mask o Nourishing.</p></li>
-            <li><span class="when">Semanal</span><p>Sleeping Cream &amp; Mask como mascarilla de 15 minutos.</p></li>
+            <li><span class="when" data-i18n="tml.cabina.53">Mañana</span><p data-i18n="tml.cabina.54">Eye &amp; Lip, sérum, la crema según su piel y protección solar.</p></li>
+            <li><span class="when" data-i18n="tml.cabina.55">Noche</span><p data-i18n="tml.cabina.56">Eye &amp; Lip y Sleeping Cream &amp; Mask o Nourishing.</p></li>
+            <li><span class="when" data-i18n="tml.cabina.57">Semanal</span><p data-i18n="tml.cabina.58">Sleeping Cream &amp; Mask como mascarilla de 15 minutos.</p></li>
           </ul>
         </div>
         <div class="card-d rv">
-          <span class="k">La venta, ordenada</span>
-          <h4>De una crema a una rutina completa</h4>
+          <span class="k" data-i18n="tml.cabina.59">La venta, ordenada</span>
+          <h4 data-i18n="tml.cabina.60">De una crema a una rutina completa</h4>
           <ol class="ladder">
-            <li><span class="dot">1</span><div><b>1.ª sesión</b><p>La crema de tratamiento y el contorno de ojos.</p></div></li>
-            <li><span class="dot">2</span><div><b>2.ª–3.ª sesión</b><p>El sérum según su inestetismo.</p></div></li>
-            <li><span class="dot">3</span><div><b>Clienta fidelizada</b><p>Décolleté y Body Cream.</p></div></li>
+            <li><span class="dot">1</span><div><b data-i18n="tml.cabina.61">1.ª sesión</b><p data-i18n="tml.cabina.62">La crema de tratamiento y el contorno de ojos.</p></div></li>
+            <li><span class="dot">2</span><div><b data-i18n="tml.cabina.63">2.ª–3.ª sesión</b><p data-i18n="tml.cabina.64">El sérum según su inestetismo.</p></div></li>
+            <li><span class="dot">3</span><div><b data-i18n="tml.cabina.65">Clienta fidelizada</b><p data-i18n="tml.cabina.66">Décolleté y Body Cream.</p></div></li>
           </ol>
         </div>
       </div>
@@ -494,49 +523,49 @@ footer img{height:18px;width:auto}
 <section class="line" id="linea">
   <div class="wrap">
     <div class="line-head rv">
-      <span class="eyebrow">La línea</span>
-      <h2>Diez fórmulas, <em>una prescripción a medida</em></h2>
-            <p class="lead">La excelencia del tratamiento profesional continúa en casa, con soluciones cosméticas adaptadas a cada piel.</p>
+      <span class="eyebrow" data-i18n="tml.linea.67">La línea</span>
+      <h2 data-i18n="tml.linea.68">Diez fórmulas, <em>una prescripción a medida</em></h2>
+            <p class="lead" data-i18n="tml.linea.69">La excelencia del tratamiento profesional continúa en casa, con soluciones cosméticas adaptadas a cada piel.</p>
     </div>
 
     <figure class="line-photo rv">
-      <img src="img/timeless-bodegon.jpg" srcset="img/timeless-bodegon-1200.jpg 1200w, img/timeless-bodegon.jpg 1400w" sizes="(max-width:1240px) 100vw, 1200px" width="1400" height="1045" alt="Línea completa Timeless de Dr. Grandel sobre fondo dorado" loading="lazy">
+      <img src="img/timeless-bodegon.jpg" srcset="img/timeless-bodegon-1200.jpg 1200w, img/timeless-bodegon.jpg 1400w" sizes="(max-width:1240px) 100vw, 1200px" width="1400" height="1045" alt="Línea completa Timeless de Dr. Grandel sobre fondo dorado" loading="lazy" data-i18n-alt="tml.linea.70">
     </figure>
 
     <div class="families">
       <div class="fam rv">
-        <span class="k">Cremas · 4</span>
-        <h3>Cuatro estados de la piel madura</h3>
-        <p class="why">Lo que las separa no es la textura, sino cómo llega la piel a la cabina.</p>
-        <div class="ref"><div class="nm"><b>Balancing Cream</b><span>50 ml</span></div><p>Normal a grasa y mixta. Matifica y regula el sebo con zinc encapsulado.</p></div>
-        <div class="ref"><div class="nm"><b>Revitalizing Cream</b><span>50 ml</span></div><p>Seca a mixta. Escualano que fortalece y frena la pérdida de hidratación.</p></div>
-        <div class="ref"><div class="nm"><b>Nourishing Cream</b><span>50 ml</span></div><p>Normal a muy seca. Agua en aceite con karité y babasú: la más nutritiva.</p></div>
-        <div class="ref"><div class="nm"><b>Sleeping Cream &amp; Mask</b><span>50 ml</span></div><p>Noche y mascarilla de 15 minutos. Edelweiss y cristales líquidos de oliva.</p></div>
+        <span class="k" data-i18n="tml.linea.71">Cremas · 4</span>
+        <h3 data-i18n="tml.linea.72">Cuatro estados de la piel madura</h3>
+        <p class="why" data-i18n="tml.linea.73">Lo que las separa no es la textura, sino cómo llega la piel a la cabina.</p>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.74"><b>Balancing Cream</b><span>50 ml</span></div><p data-i18n="tml.linea.75">Normal a grasa y mixta. Matifica y regula el sebo con zinc encapsulado.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.76"><b>Revitalizing Cream</b><span>50 ml</span></div><p data-i18n="tml.linea.77">Seca a mixta. Escualano que fortalece y frena la pérdida de hidratación.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.78"><b>Nourishing Cream</b><span>50 ml</span></div><p data-i18n="tml.linea.79">Normal a muy seca. Agua en aceite con karité y babasú: la más nutritiva.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.80"><b>Sleeping Cream &amp; Mask</b><span>50 ml</span></div><p data-i18n="tml.linea.81">Noche y mascarilla de 15 minutos. Edelweiss y cristales líquidos de oliva.</p></div>
       </div>
       <div class="fam rv">
-        <span class="k">Sérums y correctores · 3</span>
-        <h3>Lo que va debajo de la crema</h3>
-        <p class="why">Elegir entre ellos es elegir la prioridad: textura, tono o arruga.</p>
-        <div class="ref"><div class="nm"><b>Serum</b><span>30 ml</span></div><p>AHA Refine System y pigmentos Soft Focus: afina y alisa ópticamente al instante.</p></div>
-        <div class="ref"><div class="nm"><b>Niacinamid Serum</b><span>30 ml</span></div><p>10 % de niacinamida y brotes de cebada: regenera y atenúa manchas.</p></div>
-        <div class="ref"><div class="nm"><b>Retinol Balm</b><span>50 ml</span></div><p>Retinol liposomado, vitamina A y niacinamida: el corrector más intenso.</p></div>
+        <span class="k" data-i18n="tml.linea.82">Sérums y correctores · 3</span>
+        <h3 data-i18n="tml.linea.83">Lo que va debajo de la crema</h3>
+        <p class="why" data-i18n="tml.linea.84">Elegir entre ellos es elegir la prioridad: textura, tono o arruga.</p>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.85"><b>Serum</b><span>30 ml</span></div><p data-i18n="tml.linea.86">AHA Refine System y pigmentos Soft Focus: afina y alisa ópticamente al instante.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.87"><b>Niacinamid Serum</b><span>30 ml</span></div><p data-i18n="tml.linea.88">10 % de niacinamida y brotes de cebada: regenera y atenúa manchas.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.89"><b>Retinol Balm</b><span>50 ml</span></div><p data-i18n="tml.linea.90">Retinol liposomado, vitamina A y niacinamida: el corrector más intenso.</p></div>
       </div>
       <div class="fam rv">
-        <span class="k">Zonas específicas · 3</span>
-        <h3>Contorno, cuello, escote y cuerpo</h3>
-        <p class="why">Las zonas que envejecen a su ritmo y la clienta suele olvidar.</p>
-        <div class="ref"><div class="nm"><b>Eye &amp; Lip</b><span>15 ml</span></div><p>Drainage Komplex y Age Corrector Complex: ojeras, hinchazón y expresión.</p></div>
-        <div class="ref"><div class="nm"><b>Décolleté</b><span>50 ml</span></div><p>Extracto de mirra voluminizador y pseudocolágeno para cuello y escote.</p></div>
-        <div class="ref"><div class="nm"><b>Body Cream</b><span>200 ml</span></div><p>Complejo de silicio y minerales, con pigmentos dorados de suave brillo.</p></div>
+        <span class="k" data-i18n="tml.linea.91">Zonas específicas · 3</span>
+        <h3 data-i18n="tml.linea.92">Contorno, cuello, escote y cuerpo</h3>
+        <p class="why" data-i18n="tml.linea.93">Las zonas que envejecen a su ritmo y la clienta suele olvidar.</p>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.94"><b>Eye &amp; Lip</b><span>15 ml</span></div><p data-i18n="tml.linea.95">Drainage Komplex y Age Corrector Complex: ojeras, hinchazón y expresión.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.96"><b>Décolleté</b><span>50 ml</span></div><p data-i18n="tml.linea.97">Extracto de mirra voluminizador y pseudocolágeno para cuello y escote.</p></div>
+        <div class="ref"><div class="nm" data-i18n="tml.linea.98"><b>Body Cream</b><span>200 ml</span></div><p data-i18n="tml.linea.99">Complejo de silicio y minerales, con pigmentos dorados de suave brillo.</p></div>
       </div>
     </div>
 
     <div class="pro-formats rv">
-      <div><span class="k">Uso exclusivo en cabina</span><h4>Formatos profesionales</h4></div>
+      <div><span class="k" data-i18n="tml.linea.100">Uso exclusivo en cabina</span><h4 data-i18n="tml.linea.101">Formatos profesionales</h4></div>
       <ul>
-        <li><b>Timeless Niacinamid Serum · 50 ml</b>Sérum activo con masaje</li>
-        <li><b>Timeless Alpha Mask · 125 ml</b>Mascarilla</li>
-        <li><b>Timeless Revitalizing Cream · 125 ml</b>Finalización</li>
+        <li data-i18n="tml.linea.102"><b>Timeless Niacinamid Serum · 50 ml</b>Sérum activo con masaje</li>
+        <li data-i18n="tml.linea.103"><b>Timeless Alpha Mask · 125 ml</b>Mascarilla</li>
+        <li data-i18n="tml.linea.104"><b>Timeless Revitalizing Cream · 125 ml</b>Finalización</li>
       </ul>
     </div>
   </div>
@@ -547,18 +576,18 @@ footer img{height:18px;width:auto}
   <img class="mono-bg" src="img/monogram.svg" alt="">
   <div class="wrap brand-grid">
     <div class="rv">
-      <img class="wm-big" src="img/wordmark-dark.svg" alt="Dr. Grandel">
-      <span class="eyebrow">Una marca sólida detrás</span>
-      <h2>Ciencia alemana desde <em>Augsburgo</em>, desde 1947</h2>
-      <p>Dr. Grandel nace en 1947 en Augsburgo de la mano del químico Dr. Felix Grandel, y hoy es una empresa familiar en tercera generación y una de las marcas de referencia de la cosmética profesional en Alemania.</p>
-      <p>Investigación, desarrollo, producción y control de calidad propios, en sus laboratorios de Augsburgo. Pionera de las ampollas cosméticas desde 1957 y, desde entonces, una casa que hace de la cosmética de activos una disciplina científica.</p>
-      <div class="pillars"><span>Laboratorios propios</span><span>Made in Germany</span><span>Alta tolerancia cutánea</span><span>100 % energía verde</span></div>
+      <img class="wm-big" src="img/wordmark-dark.svg" alt="Dr. Grandel" data-i18n-alt="tml.marca.105">
+      <span class="eyebrow" data-i18n="tml.marca.106">Una marca sólida detrás</span>
+      <h2 data-i18n="tml.marca.107">Ciencia alemana desde <em>Augsburgo</em>, desde 1947</h2>
+      <p data-i18n="tml.marca.108">Dr. Grandel nace en 1947 en Augsburgo de la mano del químico Dr. Felix Grandel, y hoy es una empresa familiar en tercera generación y una de las marcas de referencia de la cosmética profesional en Alemania.</p>
+      <p data-i18n="tml.marca.109">Investigación, desarrollo, producción y control de calidad propios, en sus laboratorios de Augsburgo. Pionera de las ampollas cosméticas desde 1957 y, desde entonces, una casa que hace de la cosmética de activos una disciplina científica.</p>
+      <div class="pillars" data-i18n="tml.marca.110"><span>Laboratorios propios</span><span>Made in Germany</span><span>Alta tolerancia cutánea</span><span>100 % energía verde</span></div>
     </div>
     <div class="stats rv">
-      <div class="stat"><b>75<small>+</small></b><span>años de investigación y desarrollo</span></div>
-      <div class="stat"><b>1957</b><span>pionera en ampollas cosméticas</span></div>
-      <div class="stat"><b>50<small>+</small></b><span>países con presencia profesional</span></div>
-      <div class="stat"><b>3.ª</b><span>generación de la familia Grandel</span></div>
+      <div class="stat" data-i18n="tml.marca.111"><b>75<small>+</small></b><span>años de investigación y desarrollo</span></div>
+      <div class="stat" data-i18n="tml.marca.112"><b>1957</b><span>pionera en ampollas cosméticas</span></div>
+      <div class="stat" data-i18n="tml.marca.113"><b>50<small>+</small></b><span>países con presencia profesional</span></div>
+      <div class="stat" data-i18n="tml.marca.114"><b>3.ª</b><span>generación de la familia Grandel</span></div>
     </div>
   </div>
 </section>
@@ -567,21 +596,21 @@ footer img{height:18px;width:auto}
 <section class="support" id="soporte">
   <div class="wrap">
     <div class="support-head">
-      <div class="rv"><span class="eyebrow">Soporte a tu lado</span><h2>No te dejamos a solas <em>con la caja</em></h2></div>
-      <p class="lead rv">Una línea se vende bien cuando el equipo la entiende. Formamos a tus profesionales en el protocolo y en la prescripción, y seguimos a tu lado después de la primera sesión.</p>
+      <div class="rv"><span class="eyebrow" data-i18n="tml.soporte.115">Soporte a tu lado</span><h2 data-i18n="tml.soporte.116">No te dejamos a solas <em>con la caja</em></h2></div>
+      <p class="lead rv" data-i18n="tml.soporte.117">Una línea se vende bien cuando el equipo la entiende. Formamos a tus profesionales en el protocolo y en la prescripción, y seguimos a tu lado después de la primera sesión.</p>
     </div>
     <div class="svc">
-      <div class="rv"><h4>Formación en el protocolo</h4><p>Práctica del tratamiento de cabina Timeless, paso a paso y con el masaje que lo hace diferente.</p></div>
-      <div class="rv"><h4>Formación en prescripción</h4><p>Las tres preguntas que eligen la crema correcta y cómo construir la rutina sin que los activos se pisen.</p></div>
-      <div class="rv"><h4>Vademécum profesional</h4><p>Una guía de consulta escrita para el profesional, no para la clienta, con el consejo que cierra cada venta.</p></div>
-      <div class="rv"><h4>Acompañamiento directo</h4><p>Un interlocutor en España que conoce la línea por dentro y responde cuando lo necesitas.</p></div>
+      <div class="rv"><h4 data-i18n="tml.soporte.118">Formación en el protocolo</h4><p data-i18n="tml.soporte.119">Práctica del tratamiento de cabina Timeless, paso a paso y con el masaje que lo hace diferente.</p></div>
+      <div class="rv"><h4 data-i18n="tml.soporte.120">Formación en prescripción</h4><p data-i18n="tml.soporte.121">Las tres preguntas que eligen la crema correcta y cómo construir la rutina sin que los activos se pisen.</p></div>
+      <div class="rv"><h4 data-i18n="tml.soporte.122">Vademécum profesional</h4><p data-i18n="tml.soporte.123">Una guía de consulta escrita para el profesional, no para la clienta, con el consejo que cierra cada venta.</p></div>
+      <div class="rv"><h4 data-i18n="tml.soporte.124">Acompañamiento directo</h4><p data-i18n="tml.soporte.125">Un interlocutor en España que conoce la línea por dentro y responde cuando lo necesitas.</p></div>
     </div>
     <div class="gallery rv">
-      <figure class="ph wide"><img src="img/formacion-grupo.jpg" alt="Grupo de profesionales con su diploma de la Master Class Dr. Grandel en Barcelona" loading="lazy"><figcaption>Master Class Dr. Grandel · Barcelona</figcaption></figure>
-      <figure class="ph tall"><img src="img/practica-cabina.jpg" alt="Esteticista realizando un masaje facial Timeless en cabina" loading="lazy" style="object-position:58% 50%"><figcaption>Práctica en cabina</figcaption></figure>
-      <figure class="ph tall"><img src="img/formacion-teoria.jpg" alt="Profesionales tomando notas durante la formación" loading="lazy"><figcaption>Formación teórica</figcaption></figure>
-      <figure class="ph tall"><img src="img/timeless-eye-lip-cream.jpg" alt="Timeless Eye &amp; Lip y Revitalizing Cream de Dr. Grandel" loading="lazy" style="object-position:50% 50%"><figcaption>Producto y protocolo</figcaption></figure>
-      <figure class="ph tall"><img src="img/formacion-diploma.jpg" alt="Entrega de diploma Dr. Grandel a una profesional" loading="lazy" style="object-position:50% 30%"><figcaption>Diploma Dr. Grandel</figcaption></figure>
+      <figure class="ph wide"><img src="img/formacion-grupo.jpg" alt="Grupo de profesionales con su diploma de la Master Class Dr. Grandel en Barcelona" loading="lazy" data-i18n-alt="tml.soporte.126"><figcaption data-i18n="tml.soporte.127">Master Class Dr. Grandel · Barcelona</figcaption></figure>
+      <figure class="ph tall"><img src="img/practica-cabina.jpg" alt="Esteticista realizando un masaje facial Timeless en cabina" loading="lazy" style="object-position:58% 50%" data-i18n-alt="tml.soporte.128"><figcaption data-i18n="tml.soporte.129">Práctica en cabina</figcaption></figure>
+      <figure class="ph tall"><img src="img/formacion-teoria.jpg" alt="Profesionales tomando notas durante la formación" loading="lazy" data-i18n-alt="tml.soporte.130"><figcaption data-i18n="tml.soporte.131">Formación teórica</figcaption></figure>
+      <figure class="ph tall"><img src="img/timeless-eye-lip-cream.jpg" alt="Timeless Eye &amp; Lip y Revitalizing Cream de Dr. Grandel" loading="lazy" style="object-position:50% 50%" data-i18n-alt="tml.soporte.132"><figcaption data-i18n="tml.soporte.133">Producto y protocolo</figcaption></figure>
+      <figure class="ph tall"><img src="img/formacion-diploma.jpg" alt="Entrega de diploma Dr. Grandel a una profesional" loading="lazy" style="object-position:50% 30%" data-i18n-alt="tml.soporte.134"><figcaption data-i18n="tml.soporte.135">Diploma Dr. Grandel</figcaption></figure>
     </div>
   </div>
 </section>
@@ -590,19 +619,19 @@ footer img{height:18px;width:auto}
 <section class="spain" id="espana">
   <div class="wrap spain-grid">
     <div class="rv">
-      <span class="eyebrow">Dr. Grandel en España</span>
-      <h2>Una empresa familiar, <em>como la casa que representa</em></h2>
-      <p>Jose Antonio y su familia representan a Dr. Grandel en España. No lo hacen desde una oficina: llevan treinta años liderando la estética en Barcelona con Dr. Grandel en sus propias cabinas, hoy en cinco centros propios.</p>
-      <p>Cada protocolo que te proponemos lo hemos aplicado antes, cada día, con nuestras clientas. Sabemos lo que funciona en cabina y lo que hace que una clienta vuelva, porque es lo que hemos vivido durante tres décadas.</p>
-      <p class="sig">De una familia que hace estética, a los profesionales que la hacen.</p>
+      <span class="eyebrow" data-i18n="tml.espana.136">Dr. Grandel en España</span>
+      <h2 data-i18n="tml.espana.137">Una empresa familiar, <em>como la casa que representa</em></h2>
+      <p data-i18n="tml.espana.138">Jose Antonio y su familia representan a Dr. Grandel en España. No lo hacen desde una oficina: llevan treinta años liderando la estética en Barcelona con Dr. Grandel en sus propias cabinas, hoy en cinco centros propios.</p>
+      <p data-i18n="tml.espana.139">Cada protocolo que te proponemos lo hemos aplicado antes, cada día, con nuestras clientas. Sabemos lo que funciona en cabina y lo que hace que una clienta vuelva, porque es lo que hemos vivido durante tres décadas.</p>
+      <p class="sig" data-i18n="tml.espana.140">De una familia que hace estética, a los profesionales que la hacen.</p>
     </div>
     <div class="big-num rv">
       <img src="img/monogram-light.svg" alt="">
       <b data-count="40000">40.000</b>
-      <span class="u">clientas y clientes han disfrutado de Dr. Grandel</span>
+      <span class="u" data-i18n="tml.espana.141">clientas y clientes han disfrutado de Dr. Grandel</span>
       <div class="row">
-        <div><b>30</b><span>años en la estética de Barcelona</span></div>
-        <div><b>5</b><span>centros propios</span></div>
+        <div data-i18n="tml.espana.142"><b>30</b><span>años en la estética de Barcelona</span></div>
+        <div data-i18n="tml.espana.143"><b>5</b><span>centros propios</span></div>
       </div>
     </div>
   </div>
@@ -611,31 +640,31 @@ footer img{height:18px;width:auto}
 <!-- CONTACTO -->
 <section class="contact" id="contacto">
   <div class="wrap">
-    <div class="gr-logo in-contact rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy"></div>
-    <span class="eyebrow rv">Hablemos</span>
-    <h2 class="rv">¿Quieres incorporar <em>Timeless</em> a tu centro?</h2>
-    <p class="lead rv">Escríbenos o llámanos. Te contamos cómo trabajar la línea en cabina y en venta, y organizamos la formación de tu equipo.</p>
+    <div class="gr-logo in-contact rv"><img src="img/logo-drgrandel-negro.png" alt="Dr. Grandel · we know your skin." width="1000" height="239" loading="lazy" data-i18n-alt="tml.contacto.144"></div>
+    <span class="eyebrow rv" data-i18n="tml.contacto.145">Hablemos</span>
+    <h2 class="rv" data-i18n="tml.contacto.146">¿Quieres incorporar <em>Timeless</em> a tu centro?</h2>
+    <p class="lead rv" data-i18n="tml.contacto.147">Escríbenos o llámanos. Te contamos cómo trabajar la línea en cabina y en venta, y organizamos la formación de tu equipo.</p>
     <div class="person rv">
       <div class="who">
         <div class="avatar"><img src="img/monogram-light.svg" alt=""></div>
-        <div><b>Jose Antonio</b><span>Dr. Grandel España</span></div>
+        <div data-i18n="tml.contacto.148"><b>Jose Antonio</b><span>Dr. Grandel España</span></div>
       </div>
       <div class="channels">
         <a class="ch wa" href="https://wa.me/34678496117?text=Hola%20Jose%20Antonio%2C%20soy%20profesional%20de%20la%20est%C3%A9tica%20y%20me%20interesa%20trabajar%20Timeless%20de%20Dr.%20Grandel." target="_blank" rel="noopener" data-ev="whatsapp">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
-          <b>WhatsApp</b><span>678 49 61 17</span>
+          <b data-i18n="tml.contacto.149">WhatsApp</b><span>678 49 61 17</span>
         </a>
         <a class="ch" href="tel:+34678496117" data-ev="llamada">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3b2d" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
-          <b>Llamar</b><span>+34 678 49 61 17</span>
+          <b data-i18n="tml.contacto.150">Llamar</b><span>+34 678 49 61 17</span>
         </a>
         <a class="ch" href="mailto:jose.antonio@dr-grandel.es?subject=Timeless%20de%20Dr.%20Grandel%20%C2%B7%20informaci%C3%B3n%20profesional" data-ev="email">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0f3b2d" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-          <b>Email</b><span>jose.antonio@dr-grandel.es</span>
+          <b data-i18n="tml.contacto.151">Email</b><span data-i18n="tml.contacto.152">jose.antonio@dr-grandel.es</span>
         </a>
         <a class="ch ig" href="https://www.instagram.com/dr.grandel_spain/" target="_blank" rel="noopener" data-ev="instagram">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></span>
-          <b>Instagram</b><span>@dr.grandel_spain</span>
+          <b data-i18n="tml.contacto.153">Instagram</b><span data-i18n="tml.contacto.154">@dr.grandel_spain</span>
         </a>
       </div>
     </div>
@@ -644,22 +673,22 @@ footer img{height:18px;width:auto}
 
 <footer>
   <div class="wrap f">
-    <img src="img/wordmark-white.svg" alt="Dr. Grandel">
-    <span>Dr. Grandel Spain · Barcelona</span>
-    <a href="aviso-legal.html">Aviso legal y privacidad</a>
+    <img src="img/wordmark-white.svg" alt="Dr. Grandel" data-i18n-alt="tml.footer.155">
+    <span data-i18n="tml.footer.156">Dr. Grandel Spain · Barcelona</span>
+    <a href="aviso-legal.html" data-i18n="tml.footer.157">Aviso legal y privacidad</a>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/34678496117?text=Hola%20Jose%20Antonio%2C%20soy%20profesional%20de%20la%20est%C3%A9tica%20y%20me%20interesa%20trabajar%20Timeless%20de%20Dr.%20Grandel." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-ev="whatsapp-flotante">
+<a class="wa-float" href="https://wa.me/34678496117?text=Hola%20Jose%20Antonio%2C%20soy%20profesional%20de%20la%20est%C3%A9tica%20y%20me%20interesa%20trabajar%20Timeless%20de%20Dr.%20Grandel." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-ev="whatsapp-flotante" data-i18n-aria="tml.footer.158">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
 </a>
 
-<button type="button" class="igfab" id="igFab" aria-label="Instagram de Dr. Grandel" aria-expanded="false" aria-controls="igCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></button>
+<button type="button" class="igfab" id="igFab" aria-label="Instagram de Dr. Grandel" aria-expanded="false" aria-controls="igCard" data-i18n-aria="tml.footer.159"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></button>
 <div class="igcard" id="igCard" role="dialog" aria-labelledby="igcTitle" hidden>
-  <button type="button" class="igc-x" id="igClose" aria-label="Cerrar">×</button>
-  <div class="igc-head"><img src="img/monogram.svg" alt=""><div><b id="igcTitle">Dr. Grandel Spain</b><span>@dr.grandel_spain</span></div></div>
-  <p>¿Tienes dudas? Escríbenos por Instagram: entra en nuestro perfil y pulsa el botón de mensaje.</p>
-  <a class="igb igb-main" href="https://www.instagram.com/dr.grandel_spain/" target="_blank" rel="noopener" data-ev="instagram-missatge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg><span>Escríbenos en Instagram</span></a>
+  <button type="button" class="igc-x" id="igClose" aria-label="Cerrar" data-i18n-aria="tml.footer.160" data-i18n="tml.footer.161">×</button>
+  <div class="igc-head"><img src="img/monogram.svg" alt=""><div data-i18n="tml.footer.162"><b id="igcTitle">Dr. Grandel Spain</b><span>@dr.grandel_spain</span></div></div>
+  <p data-i18n="tml.footer.163">¿Tienes dudas? Escríbenos por Instagram: entra en nuestro perfil y pulsa el botón de mensaje.</p>
+  <a class="igb igb-main" href="https://www.instagram.com/dr.grandel_spain/" target="_blank" rel="noopener" data-ev="instagram-missatge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg><span data-i18n="tml.footer.164">Escríbenos en Instagram</span></a>
 </div>
 
 <script>
@@ -693,5 +722,6 @@ footer img{height:18px;width:auto}
   }
 })();
 </script>
+<script src="js/i18n.js" defer></script>
 </body>
 </html>
