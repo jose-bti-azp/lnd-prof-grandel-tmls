@@ -17,11 +17,12 @@ window.DRG_I18N = {
   "ca": "Timeless de Dr. Grandel · informació professional"
  },
  "ca": {
+  "tml.footer.seo1": "Més de Dr. Grandel per a professionals:",
   "tml.top.4": "Què és",
   "tml.top.6": "La línia",
   "tml.top.8": "Suport",
   "tml.top.9": "Contacta",
-  "tml.inicio.10": "Per a professionals de l'estètica",
+  "tml.inicio.10": "Dr. Grandel · Per a professionals de l'estètica",
   "tml.inicio.11": "Timeless. &nbsp;L'antiedat que es <em>prescriu</em>, no que es despatxa.",
   "tml.inicio.12": "Tractament antiedat Dr. Grandel per a la pell madura que ja mostra el signe: un protocol de cabina que corregeix i deu referències per a casa que sostenen el resultat. Tu diagnostiques, tu tractes, tu prescrius. I la teva clienta torna. &nbsp;",
   "tml.inicio.13": "Vull treballar Timeless",
@@ -153,13 +154,14 @@ window.DRG_I18N = {
   "tml.footer.164": "Escriu-nos a Instagram"
  },
  "eu": {
+  "tml.footer.seo1": "Dr. Grandel gehiago profesionalentzat:",
   "tml.top.4": "Zer da",
   "tml.top.5": "Kabina",
   "tml.top.6": "Lerroa",
   "tml.top.7": "Marka",
   "tml.top.8": "Laguntza",
   "tml.top.9": "Kontaktua",
-  "tml.inicio.10": "Estetikako profesionalentzat",
+  "tml.inicio.10": "Dr. Grandel · Estetikako profesionalentzat",
   "tml.inicio.11": "Timeless. &nbsp;Zahartzearen aurkakoa: <em>errezetatu</em>, ez saldu soilik.",
   "tml.inicio.12": "Dr. Grandel-en zahartzearen aurkako tratamendua, zeinua dagoeneko erakusten duen azal helduarentzat: zuzentzen duen kabina-protokolo bat eta emaitzari eusten dioten etxerako hamar erreferentzia. Zuk diagnostikatzen duzu, zuk tratatzen duzu, zuk errezetatzen duzu. Eta zure bezeroa itzuli egiten da. &nbsp;",
   "tml.inicio.13": "Timeless-ekin lan egin nahi dut",
@@ -313,6 +315,7 @@ window.DRG_I18N = {
     $$("[data-i18n-"+a[0]+"]").forEach(function(el){ ORIG_ATTR[a[0]+":"+el.getAttribute("data-i18n-"+a[0])] = el.getAttribute(a[1]); });
   });
   var META = document.querySelector('meta[name="description"]');
+  var CANON = document.querySelector('link[rel="canonical"]'), CANON_BASE = CANON ? CANON.getAttribute("href").split("?")[0] : "";
   var ORIG_TITLE = document.title, ORIG_DESC = META ? META.getAttribute("content") : "";
   var LINKS = $$("a[href]").map(function(a){ return {el:a, href:a.getAttribute("href")}; });
 
@@ -344,6 +347,7 @@ window.DRG_I18N = {
   function apply(l){
     if (LANGS.indexOf(l) < 0) l = "es";
     html.lang = l;
+    if (CANON) CANON.setAttribute("href", CANON_BASE + (l === "es" ? "" : "?lang=" + l));
     $$("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n"), v = tr(l, k);
       el.innerHTML = v != null ? v : ORIG[k];
