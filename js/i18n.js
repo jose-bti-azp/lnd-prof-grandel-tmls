@@ -151,7 +151,8 @@ window.DRG_I18N = {
   "@aria:tml.footer.158": "Escriu per WhatsApp",
   "@aria:tml.footer.160": "Tanca",
   "tml.footer.163": "Tens dubtes? Escriu-nos per Instagram: entra al nostre perfil i prem el botó de missatge.",
-  "tml.footer.164": "Escriu-nos a Instagram"
+  "tml.footer.164": "Escriu-nos a Instagram",
+  "@aria:tml.footer.165": "Dr. Grandel per a professionals"
  },
  "eu": {
   "tml.footer.seo1": "Dr. Grandel gehiago profesionalentzat:",
@@ -293,7 +294,8 @@ window.DRG_I18N = {
   "@aria:tml.footer.159": "Dr. Grandel Instagramen",
   "@aria:tml.footer.160": "Itxi",
   "tml.footer.163": "Zalantzarik? Idatzi iezaguzu Instagram bidez: sartu gure profilean eta sakatu mezu-botoia.",
-  "tml.footer.164": "Idatzi iezaguzu Instagramen"
+  "tml.footer.164": "Idatzi iezaguzu Instagramen",
+  "@aria:tml.footer.165": "Dr. Grandel profesionalentzat"
  }
 };
 
